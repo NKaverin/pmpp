@@ -1,3 +1,4 @@
+#include <algorithm>
 #include <chrono>
 #include <cstddef>
 #include <iostream>
@@ -17,6 +18,24 @@ void add(const float* a, const float* b, float* c, size_t n) {
 	}
 }
 
+double median(vector<double> values) {
+	sort(values.begin(), values.end());
+	return values[values.size() / 2];
+}
+
+double add_gbps(const float* a, const float* b, float* c, size_t n, size_t reps) {
+	vector<double> times;
+	for (int run = 0; run < 7; ++run) {
+		const auto start = Clock::now();
+		for (size_t r = 0; r < reps; ++r) {
+			add(a, b, c, n);
+		}
+		times.push_back(seconds_since(start));
+	}
+	const size_t bytes = 3 * sizeof(float) * n * reps;
+	return static_cast<double>(bytes) / median(times) / 1e9;
+}
+
 int main() {
 	cout << "bytes per float " << sizeof(float) << "\n";
 	constexpr size_t n = 1 << 24;
@@ -33,6 +52,7 @@ int main() {
 		const double seconds = seconds_since(add_start);
 		cout << "run  " << run << " " << static_cast<double>(bytes) / seconds / 1e9 << "\n";
 	}
+	cout << "median " << add_gbps(a.data(), b.data(), c.data(), n, 1) << "\n";
 	cout << "last " << c[n - 1] << "\n";
 
 }
