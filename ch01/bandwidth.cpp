@@ -56,7 +56,7 @@ int main() {
 	cout << "median " << add_gbps(a.data(), b.data(), c.data(), n, 1) << "\n";
 	cout << "last " << c[n - 1] << "\n";
 	ofstream csv("bandwidth.csv");
-	csv << "elements, working_set_bytes, gbps\n";
+	csv << "elements,working_set_bytes,gbps\n";
 	for (size_t size = 256; size <= n; size += size / 2) {
 		const size_t reps = max<size_t>(1, (size_t{ 1 } << 26) / size);
 		const double gbps = add_gbps(a.data(), b.data(), c.data(), size, reps);
