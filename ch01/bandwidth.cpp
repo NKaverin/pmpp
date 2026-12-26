@@ -27,12 +27,12 @@ int main() {
 	cout << "fill seconds " << seconds_since(start) << "\n";
 	
 	const size_t bytes = 3 * sizeof(float) * n;
-	const auto add_start = Clock::now();
-	add(a.data(), b.data(), c.data(), n);
-	const double seconds = seconds_since(add_start);
-
-	cout << "add seconds " << seconds << "\n";
-	cout << "GB/s " << static_cast<double>(bytes) / seconds / 1e9 << "\n";
+	for (int run = 0; run < 10; ++run) {
+		const auto add_start = Clock::now();
+		add(a.data(), b.data(), c.data(), n);
+		const double seconds = seconds_since(add_start);
+		cout << "run  " << run << " " << static_cast<double>(bytes) / seconds / 1e9 << "\n";
+	}
 	cout << "last " << c[n - 1] << "\n";
 
 }
