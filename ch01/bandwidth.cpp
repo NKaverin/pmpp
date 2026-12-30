@@ -1,27 +1,17 @@
 #include <algorithm>
-#include <chrono>
 #include <cstddef>
 #include <iostream>
 #include <fstream>
 #include <vector>
 
-using namespace std;
-using Clock = chrono::steady_clock;
+#include "timing.hpp"
 
-double seconds_since(Clock::time_point start) {
-	const chrono::duration<double> elapsed = Clock::now() - start;
-	return elapsed.count();
-}
+using namespace std;
 
 void add(const float* a, const float* b, float* c, size_t n) {
 	for (size_t i = 0; i < n; ++i) {
 		c[i] = a[i] + b[i];
 	}
-}
-
-double median(vector<double> values) {
-	sort(values.begin(), values.end());
-	return values[values.size() / 2];
 }
 
 double add_gbps(const float* a, const float* b, float* c, size_t n, size_t reps) {
