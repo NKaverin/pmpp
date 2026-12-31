@@ -1,10 +1,34 @@
+#include <algorithm>
 #include <cstddef>
 #include <iostream>
 #include <vector>
 
 #include "stream_kernels.hpp"
+#include "timing.hpp"
 
 using namespace std;
+
+// median time across 7 runs, over reps for the first n elements
+double median_seconds(Kernel kernel, vector<float>& a, vector<float>& b, vector<float>& c, size_t n, size_t reps) {
+	vector<double> times;
+	for (int run = 0; run < 7; ++run) {
+		const auto start = Clock::now();
+		for (size_t r = 0; r < reps; ++r) {
+			kernel(a.data(), b.data(), c.data(), n);
+		}
+		times.push_back(seconds_since(start));
+	}
+	return median(times);
+}
+
+// report gb/s, counted - bytes per element
+void report(const char* name, Kernel kernel, vector<float>& a, vector<float>& b, vector<float>& c, size_t n, double counted) {
+	// 2^26 / 2^ 24 = 4 reps for each
+	const size_t reps = max<size_t>(1, (size_t{ 1 } << 26) / n);
+	const double elements = static_cast<double>(n * reps);
+	const double seconds = median_seconds(kernel, a, b, c, n, reps);
+	cout << name << " counted " << counted * elements / seconds / 1e9 << "\n";
+}
 
 int main() {
 	constexpr size_t n = 1 << 24;
@@ -13,9 +37,8 @@ int main() {
 	vector<float> c(n, 0.0f);
 
 	// each array is 64 mb
-	copy(a.data(), b.data(), c.data(), n);
-	scale(a.data(), b.data(), c.data(), n);
-	add(a.data(), b.data(), c.data(), n);
-	triad(a.data(), b.data(), c.data(), n);
-	cout << a[0] << b[0] << c[0];
+	report("copy", copy, a, b, c, n, 8);
+	report("scale", scale, a, b, c, n, 8);
+	report("add", add, a, b, c, n, 12);
+	report("triad", triad, a, b, c, n, 12);
 }

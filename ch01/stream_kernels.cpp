@@ -5,7 +5,7 @@ using namespace std;
 // scalar
 constexpr float s = 3.0f;
 
-void copy(float* a, float* b, float* c, size_t n) {
+void copy(float* a, float*, float* c, size_t n) {
 	for (size_t i = 0; i < n; ++i) {
 		c[i] = a[i];
 	}
