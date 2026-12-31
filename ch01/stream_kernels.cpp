@@ -28,3 +28,9 @@ void triad(float* a, float* b, float* c, size_t n) {
 		a[i] = b[i] + s * c[i];
 	}
 }
+
+void fill(float*, float*, float* c, size_t n) {
+	for (size_t i = 0; i < n; ++i) {
+		c[i] = s;
+	}
+}

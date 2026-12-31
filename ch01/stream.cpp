@@ -21,13 +21,13 @@ double median_seconds(Kernel kernel, vector<float>& a, vector<float>& b, vector<
 	return median(times);
 }
 
-// report gb/s, counted - bytes per element
-void report(const char* name, Kernel kernel, vector<float>& a, vector<float>& b, vector<float>& c, size_t n, double counted) {
+// report gb/s, counted - bytes per element, actual = bytes move every write first reads its cache line
+void report(const char* name, Kernel kernel, vector<float>& a, vector<float>& b, vector<float>& c, size_t n, double counted, double actual) {
 	// 2^26 / 2^ 24 = 4 reps for each
 	const size_t reps = max<size_t>(1, (size_t{ 1 } << 26) / n);
 	const double elements = static_cast<double>(n * reps);
 	const double seconds = median_seconds(kernel, a, b, c, n, reps);
-	cout << name << " counted " << counted * elements / seconds / 1e9 << "\n";
+	cout << name << " counted " << counted * elements / seconds / 1e9 << " actual " << actual * elements / seconds / 1e9 << "\n";
 }
 
 int main() {
@@ -37,8 +37,10 @@ int main() {
 	vector<float> c(n, 0.0f);
 
 	// each array is 64 mb
-	report("copy", copy, a, b, c, n, 8);
-	report("scale", scale, a, b, c, n, 8);
-	report("add", add, a, b, c, n, 12);
-	report("triad", triad, a, b, c, n, 12);
+	// actual writes 4 x (reads + 2 x writes)
+	report("copy (memcpy)", copy, a, b, c, n, 8, 8);
+	report("scale", scale, a, b, c, n, 8, 12);
+	report("add", add, a, b, c, n, 12, 16);
+	report("triad", triad, a, b, c, n, 12, 16);
+	report("fill (rep stos)", fill, a, b, c, n, 4, 8);
 }
