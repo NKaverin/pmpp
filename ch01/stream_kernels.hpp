@@ -10,3 +10,6 @@ void scale(float* a, float* b, float* c, std::size_t n);
 void add(float* a, float* b, float* c, std::size_t n);
 void triad(float* a, float* b, float* c, std::size_t n);
 void fill(float* a, float* b, float* c, std::size_t n);
+void fill_nt(float* a, float* b, float* c, std::size_t n);
+void copy_nt(float* a, float* b, float* c, std::size_t n);
+

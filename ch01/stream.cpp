@@ -42,5 +42,10 @@ int main() {
 	report("scale", scale, a, b, c, n, 8, 12);
 	report("add", add, a, b, c, n, 12, 16);
 	report("triad", triad, a, b, c, n, 12, 16);
-	report("fill (rep stos)", fill, a, b, c, n, 4, 8);
+	report("fill (rep stos)", fill, a, b, c, n, 4, 4);
+	report("fill_nt", fill_nt, a, b, c, n, 4, 4);
+	report("copy_nt", copy_nt, a, b, c, n, 8, 8);
+	// 2048 = 8kb per array (L1)
+	report("fill 8 kb", fill, a, b, c, 2048, 4, 4);
+	report("fill_nt 8 kb", fill_nt, a, b, c, 2048, 4, 4);
 }
